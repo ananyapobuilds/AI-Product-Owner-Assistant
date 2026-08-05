@@ -1,5 +1,8 @@
 ﻿# AI Product Owner Assistant
 
+🚀 Live Demo:
+https://ai-product-owner-assistant.vercel.app
+
 **Version 1.0.0 MVP**
 
 AI Product Owner Assistant is a premium SaaS-style React application that converts business requirements into polished Agile user stories, acceptance criteria, business value statements, and export-ready PDF documentation.
@@ -19,7 +22,7 @@ AI Product Owner Assistant is a premium SaaS-style React application that conver
 
 ![Light Mode](screenshots/light-mode.png)
 
-### 🌙 Dark Mode
+### 🌙 Dark Modegit
 
 ![Dark Mode](screenshots/dark-mode.png)
 
