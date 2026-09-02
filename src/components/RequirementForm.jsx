@@ -1,4 +1,4 @@
-export default function RequirementForm({ requirement, setRequirement, handleGenerate, loading }) {
+export default function RequirementForm({ requirement, setRequirement, handleGenerate, loading, error }) {
   const charCount = requirement.length;
   return (
     <div className="form-area">
@@ -8,6 +8,11 @@ export default function RequirementForm({ requirement, setRequirement, handleGen
         value={requirement}
         onChange={(e) => setRequirement(e.target.value)}
       />
+      {error ? (
+        <div className="generation-error" role="alert">
+          {error}
+        </div>
+      ) : null}
       <div className="form-footer">
         <div className="char-counter">{charCount} characters</div>
         <button

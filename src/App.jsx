@@ -15,12 +15,14 @@ const [copied, setCopied] = useState(false);
 const [history, setHistory] = useState([]);
 const [selectedHistoryIndex, setSelectedHistoryIndex] = useState(-1);
 const [theme, setTheme] = useState("light");
+const [generationError, setGenerationError] = useState("");
 const handleGenerate = async () => {
   if (!requirement.trim()) {
     alert("Please enter a requirement.");
     return;
   }
 
+  setGenerationError("");
   setLoading(true);
 
   try {
@@ -71,10 +73,12 @@ Return only the User Story.
     setSelectedHistoryIndex(0);
   } catch (error) {
     console.error(error);
-    alert(error.message);
+    setGenerationError(
+      error.message || "I couldn't generate your user story right now. Please try again in a moment."
+    );
+  } finally {
+    setLoading(false);
   }
-
-  setLoading(false);
 };
 
 useEffect(() => {
@@ -243,6 +247,7 @@ const handleCopy = () => {
             setRequirement={setRequirement}
             handleGenerate={handleGenerate}
             loading={loading}
+            error={generationError}
           />
 
           {userStory ? (
