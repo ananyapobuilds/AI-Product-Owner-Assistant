@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import "./App.css";
 import logo from "./assets/logo.png";
 import { jsPDF } from "jspdf";
+import { Analytics } from "@vercel/analytics/react";
 import { generateUserStory } from "./services/gemini";
 import HistoryPanel from "./components/HistoryPanel";
 import RequirementForm from "./components/RequirementForm";
@@ -270,6 +271,7 @@ const handleCopy = () => {
         <p>Version 1.0 • Built with React + Gemini AI + jsPDF</p>
         <p>Designed & Developed by Ananya Mohapatra</p>
       </footer>
+      <Analytics />
     </div>
   );
 
