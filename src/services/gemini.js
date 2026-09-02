@@ -4,11 +4,14 @@ const ai = new GoogleGenAI({
   apiKey: import.meta.env.VITE_GEMINI_API_KEY,
 });
 
-// Primary model used for generation. gemini-2.5-flash is used as a fallback
-// only when the primary model is temporarily unavailable (e.g. overloaded /
-// 503). Both are valid, currently supported models for this API key.
+// Primary model used for generation. gemini-flash-lite-latest is used as a
+// fallback only when the primary model is temporarily unavailable (e.g.
+// overloaded / 503) — confirmed live against this API key to respond in
+// under a second even while gemini-flash-latest was severely congested.
+// (gemini-2.5-flash was previously used here but has since been retired
+// for this API key — it now 404s — so it was replaced.)
 const PRIMARY_MODEL = "gemini-flash-latest";
-const FALLBACK_MODEL = "gemini-2.5-flash";
+const FALLBACK_MODEL = "gemini-flash-lite-latest";
 
 // Total attempts on the primary model (1 initial + up to 2 retries) before
 // falling back to the alternate model.
